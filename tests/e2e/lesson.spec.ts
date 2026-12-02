@@ -87,3 +87,27 @@ test.describe("review", () => {
     await expect(page.getByTestId("streak")).toHaveText("1");
   });
 });
+
+test.describe("leaving a lesson", () => {
+  test("quits straight away before any progress", async ({ page }) => {
+    await page.goto("/lesson/alfabe-1");
+    await page.getByRole("link", { name: "Dersten çık" }).click();
+    await expect(page).toHaveURL("/");
+  });
+
+  test("asks first once there is progress; staying keeps the lesson, leaving goes home", async ({ page }) => {
+    await page.goto("/lesson/alfabe-1");
+    await page.locator("[data-testid=option][data-correct=true]").click();
+    await page.getByRole("button", { name: "Devam" }).click();
+
+    await page.getByRole("button", { name: "Dersten çık" }).click();
+    await expect(page.getByTestId("quit-dialog")).toBeVisible();
+    await page.getByRole("button", { name: "Derse devam et" }).click();
+    await expect(page.getByTestId("quit-dialog")).toBeHidden();
+    await expect(page.getByTestId("option").first()).toBeVisible();
+
+    await page.getByRole("button", { name: "Dersten çık" }).click();
+    await page.getByRole("link", { name: "Çık" }).click();
+    await expect(page).toHaveURL("/");
+  });
+});

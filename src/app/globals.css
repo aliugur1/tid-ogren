@@ -214,3 +214,19 @@ body {
   }
 }
 }
+
+@layer components {
+  .quit-dialog {
+    margin: auto;
+    width: min(90vw, 24rem);
+    padding: 24px;
+    border: 0;
+    border-radius: var(--radius);
+    color: var(--ink);
+    background: var(--surface);
+    box-shadow: 0 12px 40px rgb(31 42 68 / 0.25);
+  }
+  .quit-dialog::backdrop {
+    background: rgb(31 42 68 / 0.5);
+  }
+}
