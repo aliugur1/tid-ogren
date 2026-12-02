@@ -1,0 +1,126 @@
+[
+  {
+    "id": "alfabe",
+    "title": "Parmak alfabesi",
+    "lessons": [
+      {
+        "id": "alfabe-1",
+        "signIds": [
+          "alfabe-a",
+          "alfabe-b",
+          "alfabe-c",
+          "alfabe-cc",
+          "alfabe-d"
+        ]
+      },
+      {
+        "id": "alfabe-2",
+        "signIds": [
+          "alfabe-e",
+          "alfabe-f",
+          "alfabe-g",
+          "alfabe-h"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sayilar",
+    "title": "Sayılar",
+    "lessons": [
+      {
+        "id": "sayilar-1",
+        "signIds": [
+          "sayilar-bir",
+          "sayilar-iki",
+          "sayilar-uc",
+          "sayilar-dort",
+          "sayilar-bes"
+        ]
+      },
+      {
+        "id": "sayilar-2",
+        "signIds": [
+          "sayilar-alti",
+          "sayilar-yedi",
+          "sayilar-sekiz",
+          "sayilar-dokuz",
+          "sayilar-on"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "selamlasma",
+    "title": "Selamlaşma",
+    "lessons": [
+      {
+        "id": "selamlasma-1",
+        "signIds": [
+          "selamlasma-merhaba",
+          "selamlasma-gunaydin",
+          "selamlasma-iyi-aksamlar",
+          "selamlasma-hosca-kal"
+        ]
+      },
+      {
+        "id": "selamlasma-2",
+        "signIds": [
+          "selamlasma-tesekkurler",
+          "selamlasma-lutfen",
+          "selamlasma-evet",
+          "selamlasma-hayir",
+          "selamlasma-ozur-dilerim"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "aile",
+    "title": "Aile",
+    "lessons": [
+      {
+        "id": "aile-1",
+        "signIds": [
+          "aile-anne",
+          "aile-baba",
+          "aile-kardes",
+          "aile-dede"
+        ]
+      },
+      {
+        "id": "aile-2",
+        "signIds": [
+          "aile-nine",
+          "aile-abla",
+          "aile-agabey",
+          "aile-cocuk"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gunluk",
+    "title": "Günlük ifadeler",
+    "lessons": [
+      {
+        "id": "gunluk-1",
+        "signIds": [
+          "gunluk-su",
+          "gunluk-yemek",
+          "gunluk-ev",
+          "gunluk-okul"
+        ]
+      },
+      {
+        "id": "gunluk-2",
+        "signIds": [
+          "gunluk-iyi",
+          "gunluk-kotu",
+          "gunluk-buyuk",
+          "gunluk-kucuk"
+        ]
+      }
+    ]
+  }
+]

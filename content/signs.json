@@ -1,0 +1,354 @@
+[
+  {
+    "id": "alfabe-a",
+    "tr": "A",
+    "video": null,
+    "poster": "/posters/placeholder.svg",
+    "category": "alfabe",
+    "verified": false
+  },
+  {
+    "id": "alfabe-b",
+    "tr": "B",
+    "video": null,
+    "poster": "/posters/placeholder.svg",
+    "category": "alfabe",
+    "verified": false
+  },
+  {
+    "id": "alfabe-c",
+    "tr": "C",
+    "video": null,
+    "poster": "/posters/placeholder.svg",
+    "category": "alfabe",
+    "verified": false
+  },
+  {
+    "id": "alfabe-cc",
+    "tr": "Ç",
+    "video": null,
+    "poster": "/posters/placeholder.svg",
+    "category": "alfabe",
+    "verified": false
+  },
+  {
+    "id": "alfabe-d",
+    "tr": "D",
+    "video": null,
+    "poster": "/posters/placeholder.svg",
+    "category": "alfabe",
+    "verified": false
+  },
+  {
+    "id": "alfabe-e",
+    "tr": "E",
+    "video": null,
+    "poster": "/posters/placeholder.svg",
+    "category": "alfabe",
+    "verified": false
+  },
+  {
+    "id": "alfabe-f",
+    "tr": "F",
+    "video": null,
+    "poster": "/posters/placeholder.svg",
+    "category": "alfabe",
+    "verified": false
+  },
+  {
+    "id": "alfabe-g",
+    "tr": "G",
+    "video": null,
+    "poster": "/posters/placeholder.svg",
+    "category": "alfabe",
+    "verified": false
+  },
+  {
+    "id": "alfabe-h",
+    "tr": "H",
+    "video": null,
+    "poster": "/posters/placeholder.svg",
+    "category": "alfabe",
+    "verified": false
+  },
+  {
+    "id": "sayilar-bir",
+    "tr": "bir",
+    "video": null,
+    "poster": "/posters/placeholder.svg",
+    "category": "sayilar",
+    "verified": false
+  },
+  {
+    "id": "sayilar-iki",
+    "tr": "iki",
+    "video": null,
+    "poster": "/posters/placeholder.svg",
+    "category": "sayilar",
+    "verified": false
+  },
+  {
+    "id": "sayilar-uc",
+    "tr": "üç",
+    "video": null,
+    "poster": "/posters/placeholder.svg",
+    "category": "sayilar",
+    "verified": false
+  },
+  {
+    "id": "sayilar-dort",
+    "tr": "dört",
+    "video": null,
+    "poster": "/posters/placeholder.svg",
+    "category": "sayilar",
+    "verified": false
+  },
+  {
+    "id": "sayilar-bes",
+    "tr": "beş",
+    "video": null,
+    "poster": "/posters/placeholder.svg",
+    "category": "sayilar",
+    "verified": false
+  },
+  {
+    "id": "sayilar-alti",
+    "tr": "altı",
+    "video": null,
+    "poster": "/posters/placeholder.svg",
+    "category": "sayilar",
+    "verified": false
+  },
+  {
+    "id": "sayilar-yedi",
+    "tr": "yedi",
+    "video": null,
+    "poster": "/posters/placeholder.svg",
+    "category": "sayilar",
+    "verified": false
+  },
+  {
+    "id": "sayilar-sekiz",
+    "tr": "sekiz",
+    "video": null,
+    "poster": "/posters/placeholder.svg",
+    "category": "sayilar",
+    "verified": false
+  },
+  {
+    "id": "sayilar-dokuz",
+    "tr": "dokuz",
+    "video": null,
+    "poster": "/posters/placeholder.svg",
+    "category": "sayilar",
+    "verified": false
+  },
+  {
+    "id": "sayilar-on",
+    "tr": "on",
+    "video": null,
+    "poster": "/posters/placeholder.svg",
+    "category": "sayilar",
+    "verified": false
+  },
+  {
+    "id": "selamlasma-merhaba",
+    "tr": "merhaba",
+    "video": null,
+    "poster": "/posters/placeholder.svg",
+    "category": "selamlasma",
+    "verified": false
+  },
+  {
+    "id": "selamlasma-gunaydin",
+    "tr": "günaydın",
+    "video": null,
+    "poster": "/posters/placeholder.svg",
+    "category": "selamlasma",
+    "verified": false
+  },
+  {
+    "id": "selamlasma-iyi-aksamlar",
+    "tr": "iyi akşamlar",
+    "video": null,
+    "poster": "/posters/placeholder.svg",
+    "category": "selamlasma",
+    "verified": false
+  },
+  {
+    "id": "selamlasma-hosca-kal",
+    "tr": "hoşça kal",
+    "video": null,
+    "poster": "/posters/placeholder.svg",
+    "category": "selamlasma",
+    "verified": false
+  },
+  {
+    "id": "selamlasma-tesekkurler",
+    "tr": "teşekkürler",
+    "video": null,
+    "poster": "/posters/placeholder.svg",
+    "category": "selamlasma",
+    "verified": false
+  },
+  {
+    "id": "selamlasma-lutfen",
+    "tr": "lütfen",
+    "video": null,
+    "poster": "/posters/placeholder.svg",
+    "category": "selamlasma",
+    "verified": false
+  },
+  {
+    "id": "selamlasma-evet",
+    "tr": "evet",
+    "video": null,
+    "poster": "/posters/placeholder.svg",
+    "category": "selamlasma",
+    "verified": false
+  },
+  {
+    "id": "selamlasma-hayir",
+    "tr": "hayır",
+    "video": null,
+    "poster": "/posters/placeholder.svg",
+    "category": "selamlasma",
+    "verified": false
+  },
+  {
+    "id": "selamlasma-ozur-dilerim",
+    "tr": "özür dilerim",
+    "video": null,
+    "poster": "/posters/placeholder.svg",
+    "category": "selamlasma",
+    "verified": false
+  },
+  {
+    "id": "aile-anne",
+    "tr": "anne",
+    "video": null,
+    "poster": "/posters/placeholder.svg",
+    "category": "aile",
+    "verified": false
+  },
+  {
+    "id": "aile-baba",
+    "tr": "baba",
+    "video": null,
+    "poster": "/posters/placeholder.svg",
+    "category": "aile",
+    "verified": false
+  },
+  {
+    "id": "aile-kardes",
+    "tr": "kardeş",
+    "video": null,
+    "poster": "/posters/placeholder.svg",
+    "category": "aile",
+    "verified": false
+  },
+  {
+    "id": "aile-dede",
+    "tr": "dede",
+    "video": null,
+    "poster": "/posters/placeholder.svg",
+    "category": "aile",
+    "verified": false
+  },
+  {
+    "id": "aile-nine",
+    "tr": "nine",
+    "video": null,
+    "poster": "/posters/placeholder.svg",
+    "category": "aile",
+    "verified": false
+  },
+  {
+    "id": "aile-abla",
+    "tr": "abla",
+    "video": null,
+    "poster": "/posters/placeholder.svg",
+    "category": "aile",
+    "verified": false
+  },
+  {
+    "id": "aile-agabey",
+    "tr": "ağabey",
+    "video": null,
+    "poster": "/posters/placeholder.svg",
+    "category": "aile",
+    "verified": false
+  },
+  {
+    "id": "aile-cocuk",
+    "tr": "çocuk",
+    "video": null,
+    "poster": "/posters/placeholder.svg",
+    "category": "aile",
+    "verified": false
+  },
+  {
+    "id": "gunluk-su",
+    "tr": "su",
+    "video": null,
+    "poster": "/posters/placeholder.svg",
+    "category": "gunluk",
+    "verified": false
+  },
+  {
+    "id": "gunluk-yemek",
+    "tr": "yemek",
+    "video": null,
+    "poster": "/posters/placeholder.svg",
+    "category": "gunluk",
+    "verified": false
+  },
+  {
+    "id": "gunluk-ev",
+    "tr": "ev",
+    "video": null,
+    "poster": "/posters/placeholder.svg",
+    "category": "gunluk",
+    "verified": false
+  },
+  {
+    "id": "gunluk-okul",
+    "tr": "okul",
+    "video": null,
+    "poster": "/posters/placeholder.svg",
+    "category": "gunluk",
+    "verified": false
+  },
+  {
+    "id": "gunluk-iyi",
+    "tr": "iyi",
+    "video": null,
+    "poster": "/posters/placeholder.svg",
+    "category": "gunluk",
+    "verified": false
+  },
+  {
+    "id": "gunluk-kotu",
+    "tr": "kötü",
+    "video": null,
+    "poster": "/posters/placeholder.svg",
+    "category": "gunluk",
+    "verified": false
+  },
+  {
+    "id": "gunluk-buyuk",
+    "tr": "büyük",
+    "video": null,
+    "poster": "/posters/placeholder.svg",
+    "category": "gunluk",
+    "verified": false
+  },
+  {
+    "id": "gunluk-kucuk",
+    "tr": "küçük",
+    "video": null,
+    "poster": "/posters/placeholder.svg",
+    "category": "gunluk",
+    "verified": false
+  }
+]
