@@ -14,4 +14,5 @@ Türk İşaret Dili için Duolingo tarzı ders uygulaması (Next.js 16 PWA). Pla
 - [x] Task 5: ilerleme ve seri
 - [x] Task 6: tasarım sistemi ve bileşenler
 - [x] Task 7: ekranlar ve uçtan uca akış
-- [ ] Task 8: PWA ve önizleme yayını
+- [x] Task 8a: PWA (manifest, simgeler, service worker, çevrimdışı testi: `npm run test:pwa`)
+- [ ] Task 8b: Vercel önizleme yayını (bağlama ve onay bekliyor)

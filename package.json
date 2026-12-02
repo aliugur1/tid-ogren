@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
+    "test:pwa": "playwright test -c playwright.pwa.config.ts",
     "prebuild": "tsx scripts/validate-content.ts"
   },
   "dependencies": {
