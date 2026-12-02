@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  browserStorage, currentStreak, emptyProgress, istanbulDay, load, recordLesson, save,
+  PROGRESS_KEY, browserStorage, currentStreak, emptyProgress, istanbulDay, load, recordLesson, save,
   type Progress, type Store,
 } from "./progress";
 import type { SignResult } from "./session";
@@ -89,9 +89,9 @@ describe("load / save", () => {
 
   it("falls back to empty progress on corrupt JSON or the wrong shape", () => {
     const store = memory();
-    store.setItem("tid-ogren:progress", "{not json");
+    store.setItem(PROGRESS_KEY, "{not json");
     expect(load(store)).toEqual(emptyProgress());
-    store.setItem("tid-ogren:progress", JSON.stringify({ streak: "many" }));
+    store.setItem(PROGRESS_KEY, JSON.stringify({ streak: "many" }));
     expect(load(store)).toEqual(emptyProgress());
   });
 

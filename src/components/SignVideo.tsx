@@ -9,7 +9,8 @@ const SLOW_RATE = 0.5;
 
 // Give it a `key={sign.id}` so failure and speed state reset between signs.
 // The alt/aria text never contains the sign's word: in an exercise that word is the answer.
-export function SignVideo({ sign, onError }: { sign: Sign; onError?: () => void }) {
+// `compact` renders just the clip (no caption or controls) so it can sit inside a tappable tile.
+export function SignVideo({ sign, onError, compact = false }: { sign: Sign; onError?: () => void; compact?: boolean }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [failed, setFailed] = useState(false);
   const [slow, setSlow] = useState(false);
@@ -63,7 +64,8 @@ export function SignVideo({ sign, onError }: { sign: Sign; onError?: () => void 
           <img src={sign.poster} alt="Örnek görsel, gerçek video henüz yok" />
         )}
       </div>
-      {!sign.verified && <p className="text-sm text-muted">ÖRNEK: bu içerik bir uzman tarafından doğrulanmadı.</p>}
+      {!compact && !sign.verified && <p className="text-sm text-muted">ÖRNEK: bu içerik bir uzman tarafından doğrulanmadı.</p>}
+      {!compact && (
       <div className="flex gap-3">
         <Button variant="secondary" onClick={replay} disabled={failed || !sign.video}>
           <ArrowCounterClockwise size={20} weight="bold" aria-hidden />
@@ -74,6 +76,7 @@ export function SignVideo({ sign, onError }: { sign: Sign; onError?: () => void 
           Yavaş (0.5x)
         </Button>
       </div>
+      )}
     </div>
   );
 }

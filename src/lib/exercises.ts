@@ -44,3 +44,16 @@ export function makeExercise(sign: Sign, pool: Sign[], type: ExerciseType, rnd: 
   const options = shuffle(pick(sign, pool, OPTION_COUNT, value, rnd), rnd).map(value);
   return { type, signId: sign.id, options, answer: value(sign) };
 }
+
+const MIN_SIGNS_FOR_MATCH = 3;
+
+// Recognise every sign, then pick its video from words, then one match built from the lesson's own signs.
+// `pool` supplies distractors; `signs` are what the lesson teaches.
+export function buildLesson(signs: Sign[], pool: Sign[], rnd: () => number): Exercise[] {
+  if (signs.length === 0) return [];
+  const forward = shuffle(signs, rnd).map((s) => makeExercise(s, pool, "video-to-text", rnd));
+  const reverse = shuffle(signs, rnd).map((s) => makeExercise(s, pool, "text-to-video", rnd));
+  const target = signs[Math.floor(rnd() * signs.length)];
+  const match = signs.length >= MIN_SIGNS_FOR_MATCH ? [makeExercise(target, signs, "match", rnd)] : [];
+  return [...forward, ...reverse, ...match];
+}

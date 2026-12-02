@@ -110,7 +110,15 @@ body {
   outline: 3px solid var(--ink);
   outline-offset: 3px;
 }
-.btn:disabled {
+.btn.is-correct {
+  --btn-border: var(--success-ink);
+  --btn-lip: var(--success-ink);
+}
+.btn.is-wrong {
+  --btn-border: var(--danger);
+  --btn-lip: var(--danger);
+}
+.btn:disabled:not(.is-correct):not(.is-wrong) {
   opacity: 0.5;
   cursor: not-allowed;
 }

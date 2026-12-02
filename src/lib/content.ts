@@ -66,3 +66,7 @@ export function parseContent(rawSigns: unknown, rawUnits: unknown, mode: Mode) {
 }
 
 export const loadContent = (mode: Mode) => parseContent(signsJson, unitsJson, mode);
+
+// "prod" only teaches signs with a verified video; set NEXT_PUBLIC_CONTENT_MODE=prod once real, verified videos exist.
+export const contentMode: Mode = process.env.NEXT_PUBLIC_CONTENT_MODE === "prod" ? "prod" : "dev";
+export const getContent = () => loadContent(contentMode);

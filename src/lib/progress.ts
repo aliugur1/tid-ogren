@@ -28,7 +28,7 @@ const ProgressSchema = z.object({
 
 export type Progress = z.infer<typeof ProgressSchema>;
 
-const KEY = "tid-ogren:progress";
+export const PROGRESS_KEY = "tid-ogren:progress";
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 export const emptyProgress = (): Progress => ({ completedLessons: [], streak: 0, lastDay: null, cards: {} });
@@ -69,9 +69,8 @@ export function browserStorage(): Store | undefined {
   }
 }
 
-export function load(store: Store | undefined): Progress {
+export function parseProgress(raw: string | null | undefined): Progress {
   try {
-    const raw = store?.getItem(KEY);
     if (!raw) return emptyProgress();
     const parsed = ProgressSchema.safeParse(JSON.parse(raw));
     return parsed.success ? parsed.data : emptyProgress();
@@ -80,9 +79,17 @@ export function load(store: Store | undefined): Progress {
   }
 }
 
+export function load(store: Store | undefined): Progress {
+  try {
+    return parseProgress(store?.getItem(PROGRESS_KEY));
+  } catch {
+    return emptyProgress();
+  }
+}
+
 export function save(store: Store | undefined, p: Progress): void {
   try {
-    store?.setItem(KEY, JSON.stringify(p));
+    store?.setItem(PROGRESS_KEY, JSON.stringify(p));
   } catch {
     // quota or privacy mode: progress stays in memory for this visit
   }

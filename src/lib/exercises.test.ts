@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Sign } from "./content";
-import { makeExercise } from "./exercises";
+import { buildLesson, makeExercise } from "./exercises";
 
 const mk = (id: string, tr: string): Sign => ({
   id, tr, video: null, poster: "/p.svg", category: "c", verified: false,
@@ -74,5 +74,39 @@ describe("determinism", () => {
     const a = makeExercise(pool[2], pool, "video-to-text", seeded(9));
     const b = makeExercise(pool[2], pool, "video-to-text", seeded(9));
     expect(a).toEqual(b);
+  });
+});
+
+describe("buildLesson", () => {
+  const lesson = pool.slice(0, 4);
+
+  it("gives every sign a video-to-text and a text-to-video exercise, plus one match", () => {
+    const ex = buildLesson(lesson, pool, seeded(11));
+    expect(ex).toHaveLength(2 * lesson.length + 1);
+    for (const s of lesson) {
+      expect(ex.some((e) => e.type === "video-to-text" && e.signId === s.id)).toBe(true);
+      expect(ex.some((e) => e.type === "text-to-video" && e.signId === s.id)).toBe(true);
+    }
+    expect(ex.filter((e) => e.type === "match")).toHaveLength(1);
+  });
+
+  it("builds the match from the lesson's own signs", () => {
+    const m = buildLesson(lesson, pool, seeded(12)).find((e) => e.type === "match");
+    if (m?.type !== "match") throw new Error("no match");
+    for (const p of m.pairs) expect(lesson.map((s) => s.id)).toContain(p.signId);
+  });
+
+  it("skips the match when the lesson has fewer than 3 signs", () => {
+    const ex = buildLesson(pool.slice(0, 2), pool, seeded(13));
+    expect(ex).toHaveLength(4);
+    expect(ex.some((e) => e.type === "match")).toBe(false);
+  });
+
+  it("is deterministic for a given seed", () => {
+    expect(buildLesson(lesson, pool, seeded(14))).toEqual(buildLesson(lesson, pool, seeded(14)));
+  });
+
+  it("returns nothing for an empty lesson", () => {
+    expect(buildLesson([], pool, seeded(15))).toEqual([]);
   });
 });
