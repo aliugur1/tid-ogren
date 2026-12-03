@@ -2,18 +2,17 @@
 
 import { ArrowCounterClockwise, Gauge, WarningCircle } from "@phosphor-icons/react";
 import { useEffect, useRef, useState } from "react";
-import { HAND_LANDMARKS, samplePose, type PoseClip } from "@/lib/pose";
+import { samplePose, type PoseClip } from "@/lib/pose";
 import { Button } from "./Button";
 
 const SLOW_RATE = 0.5;
-// MediaPipe hand skeleton: pairs of landmark indexes to join.
-const BONES = [
-  [0, 1], [1, 2], [2, 3], [3, 4],
-  [0, 5], [5, 6], [6, 7], [7, 8],
-  [5, 9], [9, 10], [10, 11], [11, 12],
-  [9, 13], [13, 14], [14, 15], [15, 16],
-  [13, 17], [17, 18], [18, 19], [19, 20], [0, 17],
-];
+// MediaPipe landmark indexes: the palm outline and the five fingers (thumb first).
+const PALM = [0, 1, 5, 9, 13, 17];
+const FINGERS = [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12], [13, 14, 15, 16], [17, 18, 19, 20]];
+const INK = "#1f2a44"; // fixed, not var(--ink): the outline must stay dark in dark mode too
+const SKIN = "#ffc999";
+const SKIN_SHADE = "#f0a877";
+const NAIL = "#ffe9d6";
 
 // Plays a hand pose clip as our own mascot-styled hand skeleton. Key it by clip url.
 export function SignAnimation({ src, verified = false, compact = false }: { src: string; verified?: boolean; compact?: boolean }) {
@@ -22,8 +21,8 @@ export function SignAnimation({ src, verified = false, compact = false }: { src:
   const [slow, setSlow] = useState(false);
   const slowRef = useRef(false);
   const startRef = useRef(0);
-  const bones = useRef<(SVGLineElement | null)[]>([]);
-  const joints = useRef<(SVGCircleElement | null)[]>([]);
+  const shapes = useRef<Record<string, SVGElement | null>>({});
+  const pts = (p: [number, number][], ids: number[]) => ids.map((i) => `${p[i][0] * 100},${p[i][1] * 100}`).join(" ");
 
   useEffect(() => {
     let live = true;
@@ -56,17 +55,14 @@ export function SignAnimation({ src, verified = false, compact = false }: { src:
       virtual += playing ? (now - last) * (slowRef.current ? SLOW_RATE : 1) : 0;
       last = now;
       const p = samplePose(clip, virtual);
-      BONES.forEach(([a, b], i) => {
-        const l = bones.current[i];
-        if (!l) return;
-        l.setAttribute("x1", String(p[a][0] * 100));
-        l.setAttribute("y1", String(p[a][1] * 100));
-        l.setAttribute("x2", String(p[b][0] * 100));
-        l.setAttribute("y2", String(p[b][1] * 100));
-      });
-      p.forEach(([x, y], i) => {
-        joints.current[i]?.setAttribute("cx", String(x * 100));
-        joints.current[i]?.setAttribute("cy", String(y * 100));
+      const set = (key: string, attr: string, v: string) => shapes.current[key]?.setAttribute(attr, v);
+      set("cuff", "x", String(p[0][0] * 100 - 17));
+      set("cuff", "y", String(p[0][1] * 100 + 3));
+      for (const layer of ["out", "fill"]) set(`palm-${layer}`, "points", pts(p, PALM));
+      FINGERS.forEach((f, i) => {
+        for (const layer of ["out", "fill"]) set(`f${i}-${layer}`, "points", pts(p, f));
+        set(`nail${i}`, "cx", String(p[f[3]][0] * 100));
+        set(`nail${i}`, "cy", String(p[f[3]][1] * 100));
       });
       raf = requestAnimationFrame(draw);
     };
@@ -84,11 +80,21 @@ export function SignAnimation({ src, verified = false, compact = false }: { src:
           </div>
         ) : (
           <svg viewBox="0 0 100 100" role="img" aria-label="İşaret animasyonu" data-testid="hand-svg" data-ready={clip ? "true" : "false"}>
-            {BONES.map((_, i) => (
-              <line key={i} ref={(el) => void (bones.current[i] = el)} stroke="var(--primary)" strokeWidth="3.2" strokeLinecap="round" />
-            ))}
-            {Array.from({ length: HAND_LANDMARKS }, (_, i) => (
-              <circle key={i} ref={(el) => void (joints.current[i] = el)} r={i === 0 ? 3.6 : 2.2} fill="var(--ink)" />
+            {/* sleeve cuff */}
+            <rect ref={(el) => void (shapes.current.cuff = el)} x="33" y="88" width="34" height="16" rx="5" fill="var(--primary)" stroke={INK} strokeWidth="1.6" />
+            <g fill="none" strokeLinecap="round" strokeLinejoin="round">
+              {/* outline layer first so neighbouring parts merge into one silhouette */}
+              <polygon ref={(el) => void (shapes.current["palm-out"] = el)} fill={INK} stroke={INK} strokeWidth="8.4" />
+              {FINGERS.map((_, i) => (
+                <polyline key={i} ref={(el) => void (shapes.current[`f${i}-out`] = el)} stroke={INK} strokeWidth="7.4" />
+              ))}
+              <polygon ref={(el) => void (shapes.current["palm-fill"] = el)} fill={SKIN} stroke={SKIN} strokeWidth="6.6" />
+              {FINGERS.map((_, i) => (
+                <polyline key={i} ref={(el) => void (shapes.current[`f${i}-fill`] = el)} stroke={i === 0 ? SKIN_SHADE : SKIN} strokeWidth="5" />
+              ))}
+            </g>
+            {FINGERS.map((_, i) => (
+              <circle key={i} ref={(el) => void (shapes.current[`nail${i}`] = el)} r="1.7" fill={NAIL} />
             ))}
           </svg>
         )}

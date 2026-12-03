@@ -23,3 +23,8 @@ Why this is better than raw video: our own character (no face/copyright issue), 
 - Skeleton only shows the hands. Many signs need face/body (location, mouth, eyebrows); needs MediaPipe Holistic landmarks and a richer renderer, or keep video for those.
 - 2D only (z dropped): depth movements (towards/away from the body) look flat.
 - Consent and rights for the instructor's recording must be settled before extracting anything.
+
+## Cartoon hand and sample clips (branch feat/cartoon-hand)
+- `SignAnimation` draws a filled, outlined cartoon hand with nails and a cuff that follows the wrist, driven by the same 21 landmarks.
+- `node scripts/make-sample-poses.mjs` writes one clip per sign in `content/signs.json` (`public/poses/<id>.json`), each with its own handshape (fist, point, peace, horns, ...) and movement, and sets `animation` on the sign.
+- These clips are INVENTED. They do not match real TİD signs, every sign stays `verified: false`, the UI labels them "ÖRNEK" and production mode drops them. Replace them clip by clip with MediaPipe output from an instructor recording.

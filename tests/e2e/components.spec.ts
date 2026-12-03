@@ -114,9 +114,9 @@ test("sample hand animation loads, moves, and a missing clip shows an error", as
   await page.goto("/dev/components");
   const svg = page.getByTestId("anim-ok").getByTestId("hand-svg");
   await expect(svg).toHaveAttribute("data-ready", "true");
-  const joint = svg.locator("circle").nth(8);
-  const a = await joint.getAttribute("cx");
-  await expect.poll(() => joint.getAttribute("cx")).not.toBe(a);
+  const joint = svg.locator("polygon").last();
+  const a = await joint.getAttribute("points");
+  await expect.poll(() => joint.getAttribute("points")).not.toBe(a);
   await expect(page.getByTestId("anim-ok").getByText(/ÖRNEK/)).toBeVisible();
   await expect(page.getByTestId("anim-broken").getByRole("alert")).toContainText("Animasyon yüklenemedi");
 });
@@ -131,11 +131,11 @@ test("with reduced motion the hand starts still and replay plays it", async ({ p
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/dev/components");
   const box = page.getByTestId("anim-ok");
-  const joint = box.getByTestId("hand-svg").locator("circle").nth(8);
+  const joint = box.getByTestId("hand-svg").locator("polygon").last();
   await expect(box.getByTestId("hand-svg")).toHaveAttribute("data-ready", "true");
-  const still = await joint.getAttribute("cx");
+  const still = await joint.getAttribute("points");
   await page.waitForTimeout(400);
-  expect(await joint.getAttribute("cx")).toBe(still);
+  expect(await joint.getAttribute("points")).toBe(still);
   await box.getByRole("button", { name: "Tekrar oynat" }).click();
-  await expect.poll(() => joint.getAttribute("cx")).not.toBe(still);
+  await expect.poll(() => joint.getAttribute("points")).not.toBe(still);
 });
