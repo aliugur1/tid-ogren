@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TİD Öğren
 
-## Getting Started
+Türk İşaret Dili'ni (TİD) kısa, Duolingo tarzı derslerle öğreten bir web uygulaması (PWA). Next.js 16, React 19, TypeScript. Sunucu ve veritabanı yok: ilerleme tarayıcıda (localStorage) tutulur.
 
-First, run the development server:
+> **Önemli: içerik henüz gerçek değil.** `content/signs.json` içindeki 44 işaretin hepsi `verified: false` ve videosuz, yer tutucu görselle gösteriliyor. Uygulama şu an **TİD öğrenmek için kullanılamaz**; yalnızca ders akışını, tekrar sistemini ve arayüzü gösterir. Gerçek içerik, bir TİD eğitmeninin kaydı ve onayı ile gelecek. Yapay zekâ ile işaret üretmiyoruz: yanlış işaret öğretir.
+
+| Yol haritası | Ders | Geri bildirim |
+| --- | --- | --- |
+| ![Yol haritası](docs/ref/home.png) | ![Ders](docs/ref/lesson-1.png) | ![Geri bildirim](docs/ref/lesson-feedback.png) |
+
+## Özellikler
+
+- 5 ünite, 10 ders; üç alıştırma türü: işaretten kelimeye, kelimeden işarete, eşleştirme.
+- Yanlış yapılan işaretler dersin sonunda tekrar sorulur (en fazla 3 tur).
+- Aralıklı tekrar: [ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs) ile hangi işaretin ne zaman tekrar edileceği hesaplanır.
+- Günlük seri (İstanbul saatine göre), Zod ile doğrulanan yerel kayıt, bozuk veriye karşı güvenli yükleme.
+- Açık/koyu tema, erişilebilir bileşenler, ders ortasında çıkış onayı.
+- PWA: kurulabilir, ziyaret edilen sayfalar çevrimdışı açılır (videolar önbelleğe alınmaz).
+- İçerik modları: `dev` her şeyi gösterir, `prod` yalnızca `verified` ve videosu (veya animasyonu) olan işaretleri.
+
+## Çalıştırma
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev          # http://localhost:3000
+npm test             # birim testleri (Vitest)
+npx playwright test  # uçtan uca testler (port 3217)
+npm run test:pwa     # production build üzerinde çevrimdışı testi (port 3218)
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Gerçek içerik gelince `NEXT_PUBLIC_CONTENT_MODE=prod` ile yalnızca onaylı işaretler yayınlanır. Bileşen vitrini (`/dev/components`) production'da 404 verir.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Yapı
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+content/          signs.json, units.json (şema doğrulaması build öncesi çalışır)
+src/lib/          içerik şeması, alıştırma üretimi, ders oturumu, tekrar, ilerleme
+src/components/   arayüz bileşenleri (Button, SignVideo, FeedbackSheet, ...)
+src/app/          sayfalar: yol haritası, ders, tekrar, manifest
+tests/e2e/        Playwright testleri
+docs/             plan, tasarım notları, ekran görüntüleri
+```
 
-## Learn More
+## Video yerine animasyon (deneysel)
 
-To learn more about Next.js, take a look at the following resources:
+`exp/animated-character` dalında el iskeleti animasyonu altyapısı var: gerçek bir eğitmen kaydından MediaPipe ile çıkarılan 21 el noktası, kendi karakter stilimizle çizilir (yavaş oynatma bedava, dosya ~8 KB). Altyapı hazır, ama **gerçek işaret verisi yok**; içindeki dalga hareketi yapay bir örnektir. Ayrıntı: `docs/animation-notes.md` (o dalda).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Katkı ve lisans
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+İçerik katkısı için bir TİD eğitmeni veya derneğinin onayı şarttır; doğrulanmamış işaret eklemeyin. Lisans henüz belirlenmedi (belirlenene kadar tüm haklar saklıdır).

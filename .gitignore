@@ -44,3 +44,5 @@ next-env.d.ts
 /test-results/
 /playwright-report/
 .omc/
+docs/ref/refero-duolingo.png
+docs/ref/3dicons.png

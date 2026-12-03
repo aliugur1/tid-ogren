@@ -1,6 +1,6 @@
 # Gece raporu (2026-12-03)
 
-Hepsi özel repoda (aliugur1/tid-ogren), ayrı dallarda. Production'a hiçbir şey gitmedi, Vercel'e dokunulmadı.
+Hepsi aliugur1/tid-ogren reposunda, ayrı dallarda. Production'a hiçbir şey gitmedi, Vercel'e dokunulmadı.
 
 | Dal | İçerik | Doğrulama |
 | --- | --- | --- |
