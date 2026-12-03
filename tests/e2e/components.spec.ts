@@ -133,6 +133,7 @@ test("with reduced motion the hand starts still and replay plays it", async ({ p
   const box = page.getByTestId("anim-ok");
   const joint = box.getByTestId("hand-svg").locator("polygon").last();
   await expect(box.getByTestId("hand-svg")).toHaveAttribute("data-ready", "true");
+  await expect(joint).toHaveAttribute("points", /.+/); // first frame drawn
   const still = await joint.getAttribute("points");
   await page.waitForTimeout(400);
   expect(await joint.getAttribute("points")).toBe(still);
