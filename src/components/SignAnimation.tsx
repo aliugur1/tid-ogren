@@ -6,8 +6,7 @@ import { samplePose, type PoseClip } from "@/lib/pose";
 import { Button } from "./Button";
 
 const SLOW_RATE = 0.5;
-// MediaPipe landmark indexes: the palm outline and the five fingers (thumb first).
-const PALM = [0, 1, 5, 9, 13, 17];
+// MediaPipe landmark indexes of the five fingers (thumb first); the palm outline is built in draw().
 const FINGERS = [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12], [13, 14, 15, 16], [17, 18, 19, 20]];
 const INK = "#1f2a44"; // fixed, not var(--ink): the outline must stay dark in dark mode too
 const SKIN = "#ffc999";
@@ -57,9 +56,16 @@ export function SignAnimation({ src, verified = false, compact = false }: { src:
       last = now;
       const p = samplePose(clip, virtual);
       const set = (key: string, attr: string, v: string) => shapes.current[key]?.setAttribute(attr, v);
-      set("cuff", "x", String(p[0][0] * 100 - 17));
-      set("cuff", "y", String(p[0][1] * 100 + 3));
-      for (const layer of ["out", "fill"]) set(`palm-${layer}`, "points", pts(p, PALM));
+      const W = [p[0][0] * 100, p[0][1] * 100], K = [p[9][0] * 100, p[9][1] * 100];
+      const ax = W[0] - K[0], ay = W[1] - K[1], al = Math.hypot(ax, ay) || 1;
+      const [ux, uy] = [ax / al, ay / al]; // from the knuckles down the arm
+      const [nx, ny] = [-uy, ux];
+      const q = (d: number, w: number) => `${W[0] + ux * d + nx * w},${W[1] + uy * d + ny * w}`;
+      // broader palm base: two heel points either side of the wrist
+      const palm = `${q(1, 7)} ${pts(p, [1, 5, 9, 13, 17])} ${q(1, -7)}`;
+      set("sleeve", "d", `M${q(4, 9.5)} L${q(4, -9.5)} L${q(30, -14)} L${q(30, 14)} Z`);
+      set("band", "d", `M${q(4, 9.5)} L${q(4, -9.5)} L${q(10, -10.4)} L${q(10, 10.4)} Z`);
+      for (const layer of ["out", "fill"]) set(`palm-${layer}`, "points", palm);
       const at = (i: number) => [p[i][0] * 100, p[i][1] * 100];
       const mid = (a: number[], b: number[], t = 0.5) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
       const [c0, c1, c2] = [mid(at(5), at(9), 0.2), mid(at(1), at(9)), mid(at(0), at(1), 0.55)];
@@ -97,8 +103,10 @@ export function SignAnimation({ src, verified = false, compact = false }: { src:
         ) : (
           <svg viewBox="0 0 100 100" role="img" aria-label="İşaret animasyonu" data-testid="hand-svg" data-ready={clip ? "true" : "false"}>
             <ellipse cx="50" cy="97" rx="26" ry="3" fill={INK} opacity="0.12" />
-            {/* sleeve cuff */}
-            <rect ref={(el) => void (shapes.current.cuff = el)} x="33" y="88" width="34" height="16" rx="5" fill="var(--primary)" stroke={INK} strokeWidth="1.6" />
+            <circle cx="50" cy="50" r="42" fill="var(--primary)" opacity="0.09" />
+            {/* sleeve follows the wrist and turns with the hand */}
+            <path ref={(el) => void (shapes.current.sleeve = el)} fill="var(--primary)" stroke={INK} strokeWidth="1.6" strokeLinejoin="round" />
+            <path ref={(el) => void (shapes.current.band = el)} fill="#fff" opacity="0.35" />
             <g fill="none" strokeLinecap="round" strokeLinejoin="round">
               {/* outline layer first so neighbouring parts merge into one silhouette */}
               <polygon ref={(el) => void (shapes.current["palm-out"] = el)} fill={INK} stroke={INK} strokeWidth="8.4" />
