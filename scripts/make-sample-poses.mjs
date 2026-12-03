@@ -73,13 +73,24 @@ function landmarks(curls) {
   return p;
 }
 
-function clip(shape, move, ms = 1600, frames = 30) {
-  const base = landmarks(SHAPES[shape]);
+const ease = (x) => x * x * (3 - 2 * x); // smoothstep
+const lerp = (a, b, w) => a + (b - a) * w;
+
+// Handshape A -> B -> A over one loop. Each finger starts a little later than the one before,
+// so the hand ripples open/closed instead of switching all at once.
+function clip(shapeA, shapeB, move, ms = 1800, frames = 54) {
   const [wx, wy] = WRIST;
+  const A = SHAPES[shapeA], B = SHAPES[shapeB];
   return {
     loop: true,
     frames: Array.from({ length: frames + 1 }, (_, i) => {
       const t = i / frames;
+      const curls = A.map((a, f) => {
+        const lagged = (t - f * 0.035 + 1) % 1; // thumb leads, pinky trails
+        const w = ease(Math.min(1, Math.max(0, 0.5 - 0.5 * Math.cos(2 * Math.PI * lagged)) * 1.25));
+        return lerp(a, B[f], w);
+      });
+      const base = landmarks(curls);
       const { dx = 0, dy = 0, rot = 0, scale = 1 } = MOVES[move](t % 1);
       const c = Math.cos(rot), s = Math.sin(rot);
       return {
@@ -95,7 +106,7 @@ function clip(shape, move, ms = 1600, frames = 30) {
 
 const check = (c) => c.frames.forEach((f) => { if (f.points.length !== 21) throw new Error("need 21 landmarks"); });
 
-writeFileSync("public/poses/sample-wave.json", JSON.stringify(clip("open", "wave", 1200, 24)));
+writeFileSync("public/poses/sample-wave.json", JSON.stringify(clip("open", "halfFlat", "wave", 1500, 45)));
 
 const signs = JSON.parse(readFileSync("content/signs.json", "utf8"));
 const used = new Set();
@@ -105,7 +116,8 @@ signs.forEach((sign, i) => {
   const key = `${shape}/${move}`;
   if (used.has(key)) throw new Error(`duplicate pair ${key}`);
   used.add(key);
-  const c = clip(shape, move);
+  const shapeB = SHAPE_NAMES[(i * 3 + 5) % SHAPE_NAMES.length];
+  const c = clip(shape, shapeB === shape ? "open" : shapeB, move);
   check(c);
   writeFileSync(`public/poses/${sign.id}.json`, JSON.stringify(c));
   sign.animation = `/poses/${sign.id}.json`;

@@ -11,7 +11,7 @@ const PALM = [0, 1, 5, 9, 13, 17];
 const FINGERS = [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12], [13, 14, 15, 16], [17, 18, 19, 20]];
 const INK = "#1f2a44"; // fixed, not var(--ink): the outline must stay dark in dark mode too
 const SKIN = "#ffc999";
-const SKIN_SHADE = "#f0a877";
+const HIGHLIGHT = "#ffe3c9";
 const NAIL = "#ffe9d6";
 
 // Plays a hand pose clip as our own mascot-styled hand skeleton. Key it by clip url.
@@ -61,6 +61,7 @@ export function SignAnimation({ src, verified = false, compact = false }: { src:
       for (const layer of ["out", "fill"]) set(`palm-${layer}`, "points", pts(p, PALM));
       FINGERS.forEach((f, i) => {
         for (const layer of ["out", "fill"]) set(`f${i}-${layer}`, "points", pts(p, f));
+        set(`f${i}-hi`, "points", pts(p, f).split(" ").map((q) => { const [x, y] = q.split(","); return `${+x - 0.9},${y}`; }).join(" "));
         set(`nail${i}`, "cx", String(p[f[3]][0] * 100));
         set(`nail${i}`, "cy", String(p[f[3]][1] * 100));
       });
@@ -80,6 +81,7 @@ export function SignAnimation({ src, verified = false, compact = false }: { src:
           </div>
         ) : (
           <svg viewBox="0 0 100 100" role="img" aria-label="İşaret animasyonu" data-testid="hand-svg" data-ready={clip ? "true" : "false"}>
+            <ellipse cx="50" cy="97" rx="26" ry="3" fill={INK} opacity="0.12" />
             {/* sleeve cuff */}
             <rect ref={(el) => void (shapes.current.cuff = el)} x="33" y="88" width="34" height="16" rx="5" fill="var(--primary)" stroke={INK} strokeWidth="1.6" />
             <g fill="none" strokeLinecap="round" strokeLinejoin="round">
@@ -90,7 +92,10 @@ export function SignAnimation({ src, verified = false, compact = false }: { src:
               ))}
               <polygon ref={(el) => void (shapes.current["palm-fill"] = el)} fill={SKIN} stroke={SKIN} strokeWidth="6.6" />
               {FINGERS.map((_, i) => (
-                <polyline key={i} ref={(el) => void (shapes.current[`f${i}-fill`] = el)} stroke={i === 0 ? SKIN_SHADE : SKIN} strokeWidth="5" />
+                <polyline key={i} ref={(el) => void (shapes.current[`f${i}-fill`] = el)} stroke={SKIN} strokeWidth="5" />
+              ))}
+              {FINGERS.map((_, i) => (
+                <polyline key={i} ref={(el) => void (shapes.current[`f${i}-hi`] = el)} stroke={HIGHLIGHT} strokeWidth="1.3" opacity="0.8" />
               ))}
             </g>
             {FINGERS.map((_, i) => (
