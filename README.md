@@ -2,11 +2,16 @@
 
 Türk İşaret Dili'ni (TİD) kısa, Duolingo tarzı derslerle öğreten bir web uygulaması (PWA). Next.js 16, React 19, TypeScript. Sunucu ve veritabanı yok: ilerleme tarayıcıda (localStorage) tutulur.
 
-> **Önemli: içerik henüz gerçek değil.** `content/signs.json` içindeki 44 işaretin hepsi `verified: false` ve videosuz, yer tutucu görselle gösteriliyor. Uygulama şu an **TİD öğrenmek için kullanılamaz**; yalnızca ders akışını, tekrar sistemini ve arayüzü gösterir. Gerçek içerik, bir TİD eğitmeninin kaydı ve onayı ile gelecek. Yapay zekâ ile işaret üretmiyoruz: yanlış işaret öğretir.
+> **Önemli: içerik henüz gerçek değil.** `content/signs.json` içindeki 44 işaretin hepsi `verified: false` ve videosuz; yerlerinde, her işaret için uydurulmuş örnek bir el animasyonu oynuyor (ekranda "ÖRNEK" yazar, prod modda hiçbiri yayına girmez). Uygulama şu an **TİD öğrenmek için kullanılamaz**; yalnızca ders akışını, tekrar sistemini ve arayüzü gösterir. Gerçek içerik, bir TİD eğitmeninin kaydı ve onayı ile gelecek. Yapay zekâ ile işaret üretmiyoruz: yanlış işaret öğretir.
 
-| Yol haritası | Ders | Geri bildirim |
-| --- | --- | --- |
-| ![Yol haritası](docs/ref/home.png) | ![Ders](docs/ref/lesson-1.png) | ![Geri bildirim](docs/ref/lesson-feedback.png) |
+<p align="center"><img src="docs/ref/animation-gallery.png" width="760" alt="Örnek el animasyonları"></p>
+<p align="center"><sub>Videolar yerine kendi çizgi film el karakterimiz oynuyor. Gösterilen hareketler <b>örnektir</b>, gerçek TİD işareti değildir.</sub></p>
+
+<table>
+<tr><td align="center"><img src="docs/ref/home.png" width="230" alt="Yol haritası"><br><sub>Yol haritası</sub></td><td align="center"><img src="docs/ref/lesson-1.png" width="230" alt="Soru: işaret ne anlama geliyor?"><br><sub>Soru: işaret ne anlama geliyor?</sub></td><td align="center"><img src="docs/ref/lesson-correct.png" width="230" alt="Doğru cevap"><br><sub>Doğru cevap</sub></td></tr>
+<tr><td align="center"><img src="docs/ref/lesson-wrong.png" width="230" alt="Yanlış cevap"><br><sub>Yanlış cevap</sub></td><td align="center"><img src="docs/ref/lesson-reverse.png" width="230" alt="Soru: kelimeye uyan işaret"><br><sub>Soru: kelimeye uyan işaret</sub></td><td align="center"><img src="docs/ref/lesson-match.png" width="230" alt="Eşleştirme"><br><sub>Eşleştirme</sub></td></tr>
+<tr><td align="center"><img src="docs/ref/lesson-done.png" width="230" alt="Ders sonu"><br><sub>Ders sonu</sub></td><td align="center"><img src="docs/ref/lesson-dark.png" width="230" alt="Koyu tema"><br><sub>Koyu tema</sub></td><td align="center"><img src="docs/ref/quit-dialog.png" width="230" alt="Çıkış onayı"><br><sub>Çıkış onayı</sub></td></tr>
+</table>
 
 ## Özellikler
 
