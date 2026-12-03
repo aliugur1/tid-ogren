@@ -48,4 +48,4 @@ docs/             plan, tasarım notları, ekran görüntüleri
 
 ## Katkı ve lisans
 
-İçerik katkısı için bir TİD eğitmeni veya derneğinin onayı şarttır; doğrulanmamış işaret eklemeyin. Lisans henüz belirlenmedi (belirlenene kadar tüm haklar saklıdır).
+İçerik katkısı için bir TİD eğitmeni veya derneğinin onayı şarttır; doğrulanmamış işaret eklemeyin. Kod [MIT lisansı](LICENSE) altındadır. Lisans yalnızca kodu kapsar; ileride eklenecek işaret videoları ve animasyon verileri, kaydı yapan eğitmenin izniyle ayrı koşullarla yayınlanabilir.
