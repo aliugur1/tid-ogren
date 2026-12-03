@@ -12,6 +12,7 @@ const FINGERS = [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12], [13, 14, 15, 16], 
 const INK = "#1f2a44"; // fixed, not var(--ink): the outline must stay dark in dark mode too
 const SKIN = "#ffc999";
 const HIGHLIGHT = "#ffe3c9";
+const CREASE = "#d9955f";
 const NAIL = "#ffe9d6";
 
 // Plays a hand pose clip as our own mascot-styled hand skeleton. Key it by clip url.
@@ -59,7 +60,21 @@ export function SignAnimation({ src, verified = false, compact = false }: { src:
       set("cuff", "x", String(p[0][0] * 100 - 17));
       set("cuff", "y", String(p[0][1] * 100 + 3));
       for (const layer of ["out", "fill"]) set(`palm-${layer}`, "points", pts(p, PALM));
+      const at = (i: number) => [p[i][0] * 100, p[i][1] * 100];
+      const mid = (a: number[], b: number[], t = 0.5) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+      const [c0, c1, c2] = [mid(at(5), at(9), 0.2), mid(at(1), at(9)), mid(at(0), at(1), 0.55)];
+      set("crease", "d", `M${c0[0]},${c0[1]} Q${c1[0]},${c1[1]} ${c2[0]},${c2[1]}`);
       FINGERS.forEach((f, i) => {
+        // creases across the finger at its two inner joints; they fade out when the finger folds up
+        [1, 2].forEach((j) => {
+          const [ax, ay] = at(f[j - 1]), [bx, by] = at(f[j + 1]), [x, y] = at(f[j]);
+          const len = Math.hypot(bx - ax, by - ay) || 1;
+          const nx = (-(by - ay) / len) * 1.8, ny = ((bx - ax) / len) * 1.8;
+          const k = `j${i}-${j}`;
+          set(k, "x1", String(x - nx)); set(k, "y1", String(y - ny));
+          set(k, "x2", String(x + nx)); set(k, "y2", String(y + ny));
+          set(k, "opacity", String(Math.min(1, Math.max(0, (len - 5) / 5)) * 0.8));
+        });
         for (const layer of ["out", "fill"]) set(`f${i}-${layer}`, "points", pts(p, f));
         set(`f${i}-hi`, "points", pts(p, f).split(" ").map((q) => { const [x, y] = q.split(","); return `${+x - 0.9},${y}`; }).join(" "));
         set(`nail${i}`, "cx", String(p[f[3]][0] * 100));
@@ -98,8 +113,12 @@ export function SignAnimation({ src, verified = false, compact = false }: { src:
                 <polyline key={i} ref={(el) => void (shapes.current[`f${i}-hi`] = el)} stroke={HIGHLIGHT} strokeWidth="1.3" opacity="0.8" />
               ))}
             </g>
+            <path ref={(el) => void (shapes.current.crease = el)} fill="none" stroke={CREASE} strokeWidth="0.9" strokeLinecap="round" opacity="0.7" />
+            {FINGERS.flatMap((_, i) => [1, 2].map((j) => (
+              <line key={`${i}-${j}`} ref={(el) => void (shapes.current[`j${i}-${j}`] = el)} stroke={CREASE} strokeWidth="0.8" strokeLinecap="round" />
+            )))}
             {FINGERS.map((_, i) => (
-              <circle key={i} ref={(el) => void (shapes.current[`nail${i}`] = el)} r="1.7" fill={NAIL} />
+              <circle key={i} ref={(el) => void (shapes.current[`nail${i}`] = el)} r="1.9" fill={NAIL} stroke={CREASE} strokeWidth="0.5" />
             ))}
           </svg>
         )}

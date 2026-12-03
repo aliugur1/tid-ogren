@@ -87,11 +87,13 @@ function clip(shapeA, shapeB, move, ms = 1800, frames = 54) {
       const t = i / frames;
       const curls = A.map((a, f) => {
         const lagged = (t - f * 0.035 + 1) % 1; // thumb leads, pinky trails
-        const w = ease(Math.min(1, Math.max(0, 0.5 - 0.5 * Math.cos(2 * Math.PI * lagged)) * 1.25));
+        const w = ease(Math.min(1, Math.max(0, ((0.5 - 0.5 * Math.cos(2 * Math.PI * lagged)) - 0.18) / 0.64))); // plateaus at both ends
         return lerp(a, B[f], w);
       });
       const base = landmarks(curls);
-      const { dx = 0, dy = 0, rot = 0, scale = 1 } = MOVES[move](t % 1);
+      const m = MOVES[move](t % 1);
+      const { dx = 0, dy = 0, rot = 0 } = m;
+      const scale = (m.scale ?? 1) * (1 + 0.008 * S(t)); // breathing
       const c = Math.cos(rot), s = Math.sin(rot);
       return {
         t: Math.round(t * ms),
