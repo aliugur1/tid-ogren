@@ -41,7 +41,8 @@ export function SignAnimation({ src, verified = false, compact = false }: { src:
 
   useEffect(() => {
     if (!clip) return;
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Reduced motion: start as a still pose; the replay button still plays it on request.
+    let playing = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let raf = 0;
     let virtual = 0; // clip time already played, so toggling speed does not jump
     let last = performance.now();
@@ -49,9 +50,10 @@ export function SignAnimation({ src, verified = false, compact = false }: { src:
     const draw = (now: number) => {
       if (startRef.current === 1) {
         virtual = 0;
+        playing = true;
         startRef.current = 0;
       }
-      virtual += still ? 0 : (now - last) * (slowRef.current ? SLOW_RATE : 1);
+      virtual += playing ? (now - last) * (slowRef.current ? SLOW_RATE : 1) : 0;
       last = now;
       const p = samplePose(clip, virtual);
       BONES.forEach(([a, b], i) => {

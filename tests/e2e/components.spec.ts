@@ -126,3 +126,16 @@ test("mascot moods have their own accessible names", async ({ page }) => {
   await expect(page.locator("[data-mood=sad]")).toHaveAccessibleName(/üzgün/);
   await expect(page.locator("[data-mood=cheer]")).toHaveAccessibleName(/sevinen/);
 });
+
+test("with reduced motion the hand starts still and replay plays it", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/dev/components");
+  const box = page.getByTestId("anim-ok");
+  const joint = box.getByTestId("hand-svg").locator("circle").nth(8);
+  await expect(box.getByTestId("hand-svg")).toHaveAttribute("data-ready", "true");
+  const still = await joint.getAttribute("cx");
+  await page.waitForTimeout(400);
+  expect(await joint.getAttribute("cx")).toBe(still);
+  await box.getByRole("button", { name: "Tekrar oynat" }).click();
+  await expect.poll(() => joint.getAttribute("cx")).not.toBe(still);
+});
