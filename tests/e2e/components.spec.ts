@@ -53,7 +53,7 @@ test.describe("design system components", () => {
   });
 
   test("mascot has an accessible name", async ({ page }) => {
-    await expect(page.getByRole("img", { name: /maskot/i })).toBeVisible();
+    await expect(page.getByRole("img", { name: /gülen bir el/ })).toBeVisible();
   });
 
   test.describe("SignVideo", () => {
@@ -108,4 +108,35 @@ test.describe("design system components", () => {
       await expect(page.getByTestId("continues")).toHaveText("1");
     });
   });
+});
+
+test("sample hand animation loads, moves, and a missing clip shows an error", async ({ page }) => {
+  await page.goto("/dev/components");
+  const svg = page.getByTestId("anim-ok").getByTestId("hand-svg");
+  await expect(svg).toHaveAttribute("data-ready", "true");
+  const joint = svg.locator("polygon").last();
+  const a = await joint.getAttribute("points");
+  await expect.poll(() => joint.getAttribute("points")).not.toBe(a);
+  await expect(page.getByTestId("anim-ok").getByText(/ÖRNEK/)).toBeVisible();
+  await expect(page.getByTestId("anim-broken").getByRole("alert")).toContainText("Animasyon yüklenemedi");
+});
+
+test("mascot moods have their own accessible names", async ({ page }) => {
+  await page.goto("/dev/components");
+  await expect(page.locator("[data-mood=sad]")).toHaveAccessibleName(/üzgün/);
+  await expect(page.locator("[data-mood=cheer]")).toHaveAccessibleName(/sevinen/);
+});
+
+test("with reduced motion the hand starts still and replay plays it", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/dev/components");
+  const box = page.getByTestId("anim-ok");
+  const joint = box.getByTestId("hand-svg").locator("polygon").last();
+  await expect(box.getByTestId("hand-svg")).toHaveAttribute("data-ready", "true");
+  await expect(joint).toHaveAttribute("points", /.+/); // first frame drawn
+  const still = await joint.getAttribute("points");
+  await page.waitForTimeout(400);
+  expect(await joint.getAttribute("points")).toBe(still);
+  await box.getByRole("button", { name: "Tekrar oynat" }).click();
+  await expect.poll(() => joint.getAttribute("points")).not.toBe(still);
 });

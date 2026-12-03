@@ -54,6 +54,13 @@ describe("parseContent", () => {
     expect(r.units[0].lessons.map((l) => l.id)).toEqual(["l1"]);
   });
 
+  it("prod also keeps a verified sign that has only an animation, never an unverified one", () => {
+    const anim = (id: string, verified: boolean) => ({ ...mk(id, verified, null), animation: `/poses/${id}.json` });
+    const r = parseContent([...signs, anim("g", true), anim("h", false)], units, "prod");
+    expect(r.signs.map((s) => s.id)).toContain("g");
+    expect(r.signs.map((s) => s.id)).not.toContain("h");
+  });
+
   it("dev keeps everything", () => {
     const r = parseContent(signs, units, "dev");
     expect(r.signs).toHaveLength(6);

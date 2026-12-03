@@ -36,7 +36,7 @@ function Player({ lessonId, signs, pool }: Props) {
   if (session.done) {
     return (
       <main className="mx-auto flex w-full max-w-md flex-col items-center gap-5 p-5 pt-12 text-center">
-        <Mascot size={128} />
+        <Mascot size={128} mood={session.completedWithMisses ? "happy" : "cheer"} />
         <h1 className="text-3xl font-extrabold">Ders tamamlandı!</h1>
         <p>Doğru cevap: {session.correctCount}</p>
         <p>

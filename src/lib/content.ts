@@ -6,6 +6,7 @@ export const SignSchema = z.object({
   id: z.string().min(1),
   tr: z.string().min(1),
   video: z.string().min(1).nullable(),
+  animation: z.string().min(1).nullable().optional(), // hand pose clip (see lib/pose.ts), an alternative to video
   poster: z.string().min(1),
   description: z.string().optional(),
   category: z.string().min(1),
@@ -52,7 +53,7 @@ export function parseContent(rawSigns: unknown, rawUnits: unknown, mode: Mode) {
 
   if (mode === "dev") return { signs: allSigns, units: allUnits };
 
-  const signs = allSigns.filter((s) => s.verified && s.video !== null);
+  const signs = allSigns.filter((s) => s.verified && (s.video !== null || !!s.animation));
   const playable = new Set(signs.map((s) => s.id));
   const units = allUnits
     .map((u) => ({

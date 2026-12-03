@@ -5,7 +5,8 @@
     "video": null,
     "poster": "/posters/placeholder.svg",
     "category": "alfabe",
-    "verified": false
+    "verified": false,
+    "animation": "/poses/alfabe-a.json"
   },
   {
     "id": "alfabe-b",
@@ -13,7 +14,8 @@
     "video": null,
     "poster": "/posters/placeholder.svg",
     "category": "alfabe",
-    "verified": false
+    "verified": false,
+    "animation": "/poses/alfabe-b.json"
   },
   {
     "id": "alfabe-c",
@@ -21,7 +23,8 @@
     "video": null,
     "poster": "/posters/placeholder.svg",
     "category": "alfabe",
-    "verified": false
+    "verified": false,
+    "animation": "/poses/alfabe-c.json"
   },
   {
     "id": "alfabe-cc",
@@ -29,7 +32,8 @@
     "video": null,
     "poster": "/posters/placeholder.svg",
     "category": "alfabe",
-    "verified": false
+    "verified": false,
+    "animation": "/poses/alfabe-cc.json"
   },
   {
     "id": "alfabe-d",
@@ -37,7 +41,8 @@
     "video": null,
     "poster": "/posters/placeholder.svg",
     "category": "alfabe",
-    "verified": false
+    "verified": false,
+    "animation": "/poses/alfabe-d.json"
   },
   {
     "id": "alfabe-e",
@@ -45,7 +50,8 @@
     "video": null,
     "poster": "/posters/placeholder.svg",
     "category": "alfabe",
-    "verified": false
+    "verified": false,
+    "animation": "/poses/alfabe-e.json"
   },
   {
     "id": "alfabe-f",
@@ -53,7 +59,8 @@
     "video": null,
     "poster": "/posters/placeholder.svg",
     "category": "alfabe",
-    "verified": false
+    "verified": false,
+    "animation": "/poses/alfabe-f.json"
   },
   {
     "id": "alfabe-g",
@@ -61,7 +68,8 @@
     "video": null,
     "poster": "/posters/placeholder.svg",
     "category": "alfabe",
-    "verified": false
+    "verified": false,
+    "animation": "/poses/alfabe-g.json"
   },
   {
     "id": "alfabe-h",
@@ -69,7 +77,8 @@
     "video": null,
     "poster": "/posters/placeholder.svg",
     "category": "alfabe",
-    "verified": false
+    "verified": false,
+    "animation": "/poses/alfabe-h.json"
   },
   {
     "id": "sayilar-bir",
@@ -77,7 +86,8 @@
     "video": null,
     "poster": "/posters/placeholder.svg",
     "category": "sayilar",
-    "verified": false
+    "verified": false,
+    "animation": "/poses/sayilar-bir.json"
   },
   {
     "id": "sayilar-iki",
@@ -85,7 +95,8 @@
     "video": null,
     "poster": "/posters/placeholder.svg",
     "category": "sayilar",
-    "verified": false
+    "verified": false,
+    "animation": "/poses/sayilar-iki.json"
   },
   {
     "id": "sayilar-uc",
@@ -93,7 +104,8 @@
     "video": null,
     "poster": "/posters/placeholder.svg",
     "category": "sayilar",
-    "verified": false
+    "verified": false,
+    "animation": "/poses/sayilar-uc.json"
   },
   {
     "id": "sayilar-dort",
@@ -101,7 +113,8 @@
     "video": null,
     "poster": "/posters/placeholder.svg",
     "category": "sayilar",
-    "verified": false
+    "verified": false,
+    "animation": "/poses/sayilar-dort.json"
   },
   {
     "id": "sayilar-bes",
@@ -109,7 +122,8 @@
     "video": null,
     "poster": "/posters/placeholder.svg",
     "category": "sayilar",
-    "verified": false
+    "verified": false,
+    "animation": "/poses/sayilar-bes.json"
   },
   {
     "id": "sayilar-alti",
@@ -117,7 +131,8 @@
     "video": null,
     "poster": "/posters/placeholder.svg",
     "category": "sayilar",
-    "verified": false
+    "verified": false,
+    "animation": "/poses/sayilar-alti.json"
   },
   {
     "id": "sayilar-yedi",
@@ -125,7 +140,8 @@
     "video": null,
     "poster": "/posters/placeholder.svg",
     "category": "sayilar",
-    "verified": false
+    "verified": false,
+    "animation": "/poses/sayilar-yedi.json"
   },
   {
     "id": "sayilar-sekiz",
@@ -133,7 +149,8 @@
     "video": null,
     "poster": "/posters/placeholder.svg",
     "category": "sayilar",
-    "verified": false
+    "verified": false,
+    "animation": "/poses/sayilar-sekiz.json"
   },
   {
     "id": "sayilar-dokuz",
@@ -141,7 +158,8 @@
     "video": null,
     "poster": "/posters/placeholder.svg",
     "category": "sayilar",
-    "verified": false
+    "verified": false,
+    "animation": "/poses/sayilar-dokuz.json"
   },
   {
     "id": "sayilar-on",
@@ -149,7 +167,8 @@
     "video": null,
     "poster": "/posters/placeholder.svg",
     "category": "sayilar",
-    "verified": false
+    "verified": false,
+    "animation": "/poses/sayilar-on.json"
   },
   {
     "id": "selamlasma-merhaba",
@@ -157,7 +176,8 @@
     "video": null,
     "poster": "/posters/placeholder.svg",
     "category": "selamlasma",
-    "verified": false
+    "verified": false,
+    "animation": "/poses/selamlasma-merhaba.json"
   },
   {
     "id": "selamlasma-gunaydin",
@@ -165,7 +185,8 @@
     "video": null,
     "poster": "/posters/placeholder.svg",
     "category": "selamlasma",
-    "verified": false
+    "verified": false,
+    "animation": "/poses/selamlasma-gunaydin.json"
   },
   {
     "id": "selamlasma-iyi-aksamlar",
@@ -173,7 +194,8 @@
     "video": null,
     "poster": "/posters/placeholder.svg",
     "category": "selamlasma",
-    "verified": false
+    "verified": false,
+    "animation": "/poses/selamlasma-iyi-aksamlar.json"
   },
   {
     "id": "selamlasma-hosca-kal",
@@ -181,7 +203,8 @@
     "video": null,
     "poster": "/posters/placeholder.svg",
     "category": "selamlasma",
-    "verified": false
+    "verified": false,
+    "animation": "/poses/selamlasma-hosca-kal.json"
   },
   {
     "id": "selamlasma-tesekkurler",
@@ -189,7 +212,8 @@
     "video": null,
     "poster": "/posters/placeholder.svg",
     "category": "selamlasma",
-    "verified": false
+    "verified": false,
+    "animation": "/poses/selamlasma-tesekkurler.json"
   },
   {
     "id": "selamlasma-lutfen",
@@ -197,7 +221,8 @@
     "video": null,
     "poster": "/posters/placeholder.svg",
     "category": "selamlasma",
-    "verified": false
+    "verified": false,
+    "animation": "/poses/selamlasma-lutfen.json"
   },
   {
     "id": "selamlasma-evet",
@@ -205,7 +230,8 @@
     "video": null,
     "poster": "/posters/placeholder.svg",
     "category": "selamlasma",
-    "verified": false
+    "verified": false,
+    "animation": "/poses/selamlasma-evet.json"
   },
   {
     "id": "selamlasma-hayir",
@@ -213,7 +239,8 @@
     "video": null,
     "poster": "/posters/placeholder.svg",
     "category": "selamlasma",
-    "verified": false
+    "verified": false,
+    "animation": "/poses/selamlasma-hayir.json"
   },
   {
     "id": "selamlasma-ozur-dilerim",
@@ -221,7 +248,8 @@
     "video": null,
     "poster": "/posters/placeholder.svg",
     "category": "selamlasma",
-    "verified": false
+    "verified": false,
+    "animation": "/poses/selamlasma-ozur-dilerim.json"
   },
   {
     "id": "aile-anne",
@@ -229,7 +257,8 @@
     "video": null,
     "poster": "/posters/placeholder.svg",
     "category": "aile",
-    "verified": false
+    "verified": false,
+    "animation": "/poses/aile-anne.json"
   },
   {
     "id": "aile-baba",
@@ -237,7 +266,8 @@
     "video": null,
     "poster": "/posters/placeholder.svg",
     "category": "aile",
-    "verified": false
+    "verified": false,
+    "animation": "/poses/aile-baba.json"
   },
   {
     "id": "aile-kardes",
@@ -245,7 +275,8 @@
     "video": null,
     "poster": "/posters/placeholder.svg",
     "category": "aile",
-    "verified": false
+    "verified": false,
+    "animation": "/poses/aile-kardes.json"
   },
   {
     "id": "aile-dede",
@@ -253,7 +284,8 @@
     "video": null,
     "poster": "/posters/placeholder.svg",
     "category": "aile",
-    "verified": false
+    "verified": false,
+    "animation": "/poses/aile-dede.json"
   },
   {
     "id": "aile-nine",
@@ -261,7 +293,8 @@
     "video": null,
     "poster": "/posters/placeholder.svg",
     "category": "aile",
-    "verified": false
+    "verified": false,
+    "animation": "/poses/aile-nine.json"
   },
   {
     "id": "aile-abla",
@@ -269,7 +302,8 @@
     "video": null,
     "poster": "/posters/placeholder.svg",
     "category": "aile",
-    "verified": false
+    "verified": false,
+    "animation": "/poses/aile-abla.json"
   },
   {
     "id": "aile-agabey",
@@ -277,7 +311,8 @@
     "video": null,
     "poster": "/posters/placeholder.svg",
     "category": "aile",
-    "verified": false
+    "verified": false,
+    "animation": "/poses/aile-agabey.json"
   },
   {
     "id": "aile-cocuk",
@@ -285,7 +320,8 @@
     "video": null,
     "poster": "/posters/placeholder.svg",
     "category": "aile",
-    "verified": false
+    "verified": false,
+    "animation": "/poses/aile-cocuk.json"
   },
   {
     "id": "gunluk-su",
@@ -293,7 +329,8 @@
     "video": null,
     "poster": "/posters/placeholder.svg",
     "category": "gunluk",
-    "verified": false
+    "verified": false,
+    "animation": "/poses/gunluk-su.json"
   },
   {
     "id": "gunluk-yemek",
@@ -301,7 +338,8 @@
     "video": null,
     "poster": "/posters/placeholder.svg",
     "category": "gunluk",
-    "verified": false
+    "verified": false,
+    "animation": "/poses/gunluk-yemek.json"
   },
   {
     "id": "gunluk-ev",
@@ -309,7 +347,8 @@
     "video": null,
     "poster": "/posters/placeholder.svg",
     "category": "gunluk",
-    "verified": false
+    "verified": false,
+    "animation": "/poses/gunluk-ev.json"
   },
   {
     "id": "gunluk-okul",
@@ -317,7 +356,8 @@
     "video": null,
     "poster": "/posters/placeholder.svg",
     "category": "gunluk",
-    "verified": false
+    "verified": false,
+    "animation": "/poses/gunluk-okul.json"
   },
   {
     "id": "gunluk-iyi",
@@ -325,7 +365,8 @@
     "video": null,
     "poster": "/posters/placeholder.svg",
     "category": "gunluk",
-    "verified": false
+    "verified": false,
+    "animation": "/poses/gunluk-iyi.json"
   },
   {
     "id": "gunluk-kotu",
@@ -333,7 +374,8 @@
     "video": null,
     "poster": "/posters/placeholder.svg",
     "category": "gunluk",
-    "verified": false
+    "verified": false,
+    "animation": "/poses/gunluk-kotu.json"
   },
   {
     "id": "gunluk-buyuk",
@@ -341,7 +383,8 @@
     "video": null,
     "poster": "/posters/placeholder.svg",
     "category": "gunluk",
-    "verified": false
+    "verified": false,
+    "animation": "/poses/gunluk-buyuk.json"
   },
   {
     "id": "gunluk-kucuk",
@@ -349,6 +392,7 @@
     "video": null,
     "poster": "/posters/placeholder.svg",
     "category": "gunluk",
-    "verified": false
+    "verified": false,
+    "animation": "/poses/gunluk-kucuk.json"
   }
 ]
